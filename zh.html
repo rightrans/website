@@ -26,9 +26,10 @@
 body{margin:0;background:#F7F6F2}
 a{color:#9A3412}a:hover{color:#7C2D12}
 @keyframes rtUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
-.rt-hero{animation:rtUp .7s cubic-bezier(.2,.7,.2,1) both}
-.rt-d1{animation-delay:.05s}.rt-d2{animation-delay:.2s}.rt-d3{animation-delay:.35s}.rt-d4{animation-delay:.5s}
-.rt-card,.rt-btn{transition:transform .2s ease, box-shadow .2s ease}
+@keyframes rtHeroUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+.rt-hero{animation:rtHeroUp 1.2s cubic-bezier(.25,.6,.3,1) both}
+.rt-d1{animation-delay:.1s}.rt-d2{animation-delay:.35s}.rt-d3{animation-delay:.6s}.rt-d4{animation-delay:.85s}
+.rt-card,.rt-btn{transition:transform .8s ease, box-shadow .8s ease}
 .rt-card:hover{transform:translateY(-4px);box-shadow:0 14px 32px rgba(15,27,45,.10)}
 .rt-btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(15,27,45,.18)}
 @supports (animation-timeline: view()){.rt-reveal{animation:rtUp linear both;animation-timeline:view();animation-range:entry 0% entry 35%}}
@@ -41,6 +42,8 @@ a{color:#9A3412}a:hover{color:#7C2D12}
 <style>@media (max-width:640px){#top>div:first-child>.rt-d1,#top h1{text-align:center}.rt-sechead h2{font-size:30px!important}.rt-mbr{display:block}#founder figure{align-items:center;flex-basis:100%!important;text-align:center}#founder figure img{margin-inline:auto}}</style>
 <style>@media (max-width:640px){#top>div:first-child>.rt-d1 p{padding-left:1.5px}#contact>div>div:first-child{text-align:center;align-items:center}#contact-h{font-size:30px!important;white-space:nowrap}#rt-form button[type=submit]{align-self:center!important}#rt-form>p{text-align:center}}</style>
 <style>/* final review */@media (min-width:641px){[data-action="open-menu"]{display:none!important}}p{text-wrap:pretty}article.rt-card>p,.rt-card>span:nth-child(4),.rt-buyer p,.rt-shero p,#top p.rt-d3,h3+p:not(div[style*="padding: 28px 32px"]>p){text-wrap:balance}.rt-card>span:nth-child(4),.rt-promises article.rt-card>p{text-align:center}.rt-hint{font-size:14px;color:#6B7280;margin-top:-4px}.rt-cta{gap:18px!important}:lang(zh) article.rt-card>p,:lang(zh) .rt-card>span:nth-child(4),:lang(zh) .rt-buyer p,:lang(zh) #top p.rt-d3{word-break:keep-all;overflow-wrap:anywhere}@media (min-width:641px){.rt-foot>div>div:first-child>div{flex:1 1 0!important;align-items:center;text-align:center}.rt-foot>div>div:last-child{justify-content:center!important;text-align:center;flex-direction:column;align-items:center;gap:6px!important}}</style>
+<style>/* mobile menu animation */#rt-menu{display:block!important;visibility:hidden;pointer-events:none;transition:visibility 0s linear .8s}#rt-menu.rt-open{visibility:visible;pointer-events:auto;transition:none}#rt-menu>div>aside{transform:translate3d(-100%,0,0);transition:transform .8s cubic-bezier(.22,1,.36,1);will-change:transform;backface-visibility:hidden;box-shadow:8px 0 32px rgba(15,27,45,.18)}#rt-menu.rt-open>div>aside{transform:translate3d(0,0,0)}#rt-menu>div>button{opacity:0;transition:opacity .8s ease;will-change:opacity}#rt-menu.rt-open>div>button{opacity:1}#rt-menu nav>*{opacity:0;transform:translate3d(-12px,0,0);transition:opacity .8s ease,transform .8s cubic-bezier(.22,1,.36,1)}#rt-menu.rt-open nav>*{opacity:1;transform:none;transition:opacity .8s ease,transform .8s cubic-bezier(.22,1,.36,1)}#rt-menu.rt-open nav>*:nth-child(1){transition-delay:0.20s}#rt-menu.rt-open nav>*:nth-child(2){transition-delay:0.28s}#rt-menu.rt-open nav>*:nth-child(3){transition-delay:0.36s}#rt-menu.rt-open nav>*:nth-child(4){transition-delay:0.44s}#rt-menu.rt-open nav>*:nth-child(5){transition-delay:0.52s}@media (prefers-reduced-motion: reduce){#rt-menu,#rt-menu *{transition:none!important}}</style>
+<script>if(/^#pos-\d+-\d+$/.test(location.hash))document.documentElement.classList.add("rt-noanim")</script><style>.rt-noanim .rt-hero{animation:none!important}@keyframes rtLangIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}.rt-noanim header~:not(#rt-menu){animation:rtLangIn 1.2s cubic-bezier(.25,.6,.3,1) both}.rt-leaving header~:not(#rt-menu){opacity:0;transform:translateY(-6px);transition:opacity .6s ease,transform .6s ease}@media (prefers-reduced-motion: reduce){.rt-noanim header~:not(#rt-menu){animation:none!important}.rt-leaving header~:not(#rt-menu){transition:none}}</style>
 </head>
 <body>
 <div style="font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', system-ui, sans-serif; color: #111827; background: #F7F6F2; width: 100%">
@@ -107,17 +110,17 @@ a{color:#9A3412}a:hover{color:#7C2D12}
 </aside>
 <div class="rt-hero rt-d4 rt-cta" style="flex: 1 1 100%; display: flex; flex-direction: column; align-items: center; gap: 10px; padding-top: 8px"><a href="#contact" class="rt-btn" style="background: #C2410C; color: #FFFFFF; text-decoration: none; padding: 14px 24px; border-radius: 6px; font-weight: 600; font-size: 16px; min-height: 48px; box-sizing: border-box; display: inline-flex; align-items: center">提交您的需求</a><a href="#services" class="rt-arrow" aria-label="向下查看服务内容" style="display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border: 1px solid #D6D2C8; border-radius: 999px; color: #374151; text-decoration: none"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><polyline points="6 13 12 19 18 13"></polyline></svg></a><span class="rt-hint">了解服务内容</span></div>
 </section><section class="rt-reveal" style="max-width: 1200px; margin: 0 auto; padding: 0px 24px 88px; display: flex; flex-direction: column; gap: 28px"><div id="services"></div><div class="rt-sechead" style="display: flex; flex-direction: column; gap: 12px; max-width: 760px"><p style="margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 1.5px; color: #C2410C">服务内容</p><h2 style="margin: 0; font-weight: 700; font-size: 36px; line-height: 1.25">三项核心服务</h2></div><div style="display: flex; flex-wrap: wrap; gap: 20px"><a href="zh-agency.html" class="rt-card" style="flex: 1 1 260px; min-width: 0; background: #FFFFFF; border: 1px solid #E5E2DA; border-radius: 10px; padding: 32px; text-decoration: none; display: flex; flex-direction: column; gap: 12px"><span style="font-family: 'Space Grotesk', sans-serif; font-size: 15px; font-weight: 600; color: #4B5563">01</span><span style="font-size: 22px; font-weight: 600; color: #111827; line-height: 1.35">海外销售代理</span><span style="font-size: 14px; color: #C2410C; font-weight: 600">助力优质厂商开拓国际市场</span><span style="font-size: 16px; line-height: 1.8; color: #4B5563">产品优质，却缺少海外渠道？我们立足纽约，为您对接海外分销商、零售商及企业采购。</span><span style="margin-top: auto; padding-top: 8px; font-size: 15px; font-weight: 600; color: #111827; align-self: flex-end">了解销售代理 →</span></a><a href="zh-sourcing.html" class="rt-card" style="flex: 1 1 260px; min-width: 0; background: #FFFFFF; border: 1px solid #E5E2DA; border-radius: 10px; padding: 32px; text-decoration: none; display: flex; flex-direction: column; gap: 12px"><span style="font-family: 'Space Grotesk', sans-serif; font-size: 15px; font-weight: 600; color: #4B5563">02</span><span style="font-size: 22px; font-weight: 600; color: #111827; line-height: 1.35">全球采购</span><span style="font-size: 14px; color: #C2410C; font-weight: 600">为采购商对接可靠货源</span><span style="font-size: 16px; line-height: 1.8; color: #4B5563">我们为采购商筛选工厂、洽谈价格、跟进生产。客户向工厂支付定金后方安排生产。</span><span style="margin-top: auto; padding-top: 8px; font-size: 15px; font-weight: 600; color: #111827; align-self: flex-end">了解全球采购 →</span></a><a href="zh-parts.html" class="rt-card" style="flex: 1 1 260px; min-width: 0; background: #FFFFFF; border: 1px solid #E5E2DA; border-radius: 10px; padding: 32px; text-decoration: none; display: flex; flex-direction: column; gap: 12px"><span style="font-family: 'Space Grotesk', sans-serif; font-size: 15px; font-weight: 600; color: #4B5563">03</span><span style="font-size: 22px; font-weight: 600; color: #111827; line-height: 1.35">老旧件替代</span><span style="font-size: 14px; color: #C2410C; font-weight: 600">为停产及稀缺零件提供替代方案</span><span style="font-size: 16px; line-height: 1.8; color: #4B5563">设备零件停产或交期过长？我们寻找具备生产能力的工厂，制作兼容替代件。</span><span style="margin-top: auto; padding-top: 8px; font-size: 15px; font-weight: 600; color: #111827; align-self: flex-end">了解老旧件替代 →</span></a></div></section><div style="background: #FFFFFF; border-top: 1px solid #E5E2DA; border-bottom: 1px solid #E5E2DA; padding-top: 88px; margin-bottom: 0"><section class="rt-reveal" style="max-width: 1200px; margin: 0 auto; padding: 0px 24px 88px; display: flex; flex-direction: column; gap: 28px"><div class="rt-sechead" style="display: flex; flex-direction: column; gap: 12px; max-width: 760px"><p style="margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 1.5px; color: #C2410C">我们的承诺</p><h2 style="margin: 0; font-weight: 700; font-size: 36px; line-height: 1.25">合作条款 <span class="rt-mbr">事先明确</span></h2></div><div class="rt-promises" style="display: flex; flex-wrap: wrap; gap: 20px"><article class="rt-card" style="flex: 1 1 300px; min-width: 0; background: #FFFFFF; border: 1px solid #E5E2DA; border-radius: 10px; padding: 32px; display: flex; flex-direction: column; gap: 12px"><span style="font-family: 'Space Grotesk', sans-serif; font-size: 15px; font-weight: 600; color: #C2410C">01</span><h3 style="margin: 0; font-size: 20px; font-weight: 600; line-height: 1.4">成交后结算佣金</h3><p style="margin: 0; font-size: 16px; line-height: 1.8; color: #4B5563">代理佣金仅在订单成交、货款到账后结算。</p></article><article class="rt-card" style="flex: 1 1 300px; min-width: 0; background: #FFFFFF; border: 1px solid #E5E2DA; border-radius: 10px; padding: 32px; display: flex; flex-direction: column; gap: 12px"><span style="font-family: 'Space Grotesk', sans-serif; font-size: 15px; font-weight: 600; color: #C2410C">02</span><h3 style="margin: 0; font-size: 20px; font-weight: 600; line-height: 1.4">报价透明，不收取回扣</h3><p style="margin: 0; font-size: 16px; line-height: 1.8; color: #4B5563">如实提供工厂报价，服务费用事先明确告知。</p></article><article class="rt-card" style="flex: 1 1 300px; min-width: 0; background: #FFFFFF; border: 1px solid #E5E2DA; border-radius: 10px; padding: 32px; display: flex; flex-direction: column; gap: 12px"><span style="font-family: 'Space Grotesk', sans-serif; font-size: 15px; font-weight: 600; color: #C2410C">03</span><h3 style="margin: 0; font-size: 20px; font-weight: 600; line-height: 1.4">专人全程负责</h3><p style="margin: 0; font-size: 16px; line-height: 1.8; color: #4B5563">自首次沟通至交货完成，由同一位负责人全程跟进。</p></article><article class="rt-card" style="flex: 1 1 300px; min-width: 0; background: #FFFFFF; border: 1px solid #E5E2DA; border-radius: 10px; padding: 32px; display: flex; flex-direction: column; gap: 12px"><span style="font-family: 'Space Grotesk', sans-serif; font-size: 15px; font-weight: 600; color: #C2410C">04</span><h3 style="margin: 0; font-size: 20px; font-weight: 600; line-height: 1.4">两个工作日内回复</h3><p style="margin: 0; font-size: 16px; line-height: 1.8; color: #4B5563">所有邮件与消息，均在两个工作日内答复或告知明确处理时间。</p></article><article class="rt-card" style="flex: 1 1 300px; min-width: 0; background: #FFFFFF; border: 1px solid #E5E2DA; border-radius: 10px; padding: 32px; display: flex; flex-direction: column; gap: 12px"><span style="font-family: 'Space Grotesk', sans-serif; font-size: 15px; font-weight: 600; color: #C2410C">05</span><h3 style="margin: 0; font-size: 20px; font-weight: 600; line-height: 1.4">不持有库存，不经手货款</h3><p style="margin: 0; font-size: 16px; line-height: 1.8; color: #4B5563">货款由买卖双方直接结算，我们不经手。</p></article></div></section></div><section id="founder" class="rt-reveal" aria-labelledby="founder-h" style="max-width: 1200px; margin: 0 auto; padding: 88px 24px; display: flex; flex-direction: column; gap: 28px">
-<div class="rt-sechead" style="display: flex; flex-direction: column; gap: 12px; max-width: 760px"><p style="margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 1.5px; color: #C2410C">创始人</p><h2 id="founder-h" style="margin: 0; font-weight: 700; font-size: 36px; line-height: 1.25">认识创始人</h2></div>
+<div class="rt-sechead" style="display: flex; flex-direction: column; gap: 12px; max-width: 760px"><p style="margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 1.5px; color: #C2410C">创始人</p><h2 id="founder-h" style="margin: 0; font-weight: 700; font-size: 36px; line-height: 1.25">余肇庆</h2><p class="rt-ftitle" style="margin: 0; font-size: 17px; font-weight: 500; color: #4B5563">创始人兼负责人</p></div>
 <div class="rt-frow" style="display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-start">
 <figure style="flex: 0 1 280px; min-width: 0; margin: 0; display: flex; flex-direction: column; gap: 14px">
 <img src="images/founder.jpg" alt="余肇庆，Rightrans 创始人" width="280" height="280" style="width: 100%; max-width: 280px; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 10px; border: 1px solid #E5E2DA; background: #FFFFFF">
-<figcaption style="display: flex; flex-direction: column; gap: 4px"><span style="font-weight: 700; font-size: 20px; color: #111827">余肇庆</span><span style="font-size: 15px; color: #4B5563">Rightrans 创始人 · 常驻纽约</span><a href="https://www.linkedin.com/in/zhaoqing-yu" target="_blank" rel="noopener" style="font-size: 15px">LinkedIn 个人主页</a></figcaption>
+<figcaption style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 15px; color: #4B5563">常驻纽约</span><a href="https://www.linkedin.com/in/zhaoqing-yu" target="_blank" rel="noopener" style="font-size: 15px">LinkedIn 个人主页</a></figcaption>
 </figure>
 <div class="rt-fbody" style="flex: 1 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
-<p style="margin: 0; font-size: 16px; line-height: 1.8; color: #4B5563"><strong style="color: #111827; font-weight: 600">好产品不该困在没有渠道的地方。</strong>一边是优秀工厂做得出好产品，却叩不开国际市场的门；一边是海外商家急需可靠货源，却不知道该找谁。在中国长大、在美国求学生活十余载，熟悉双方市场环境和商业模式，也看到了中间的这道缺口。2024 年创立 Rightrans，正是为了弥合这一缺口：让更多的好产品走向国际，让更多的商家买得放心。</p>
+<p style="margin: 0; font-size: 16px; line-height: 1.8; color: #4B5563"><strong style="color: #111827; font-weight: 600">好产品不该困在没有渠道的地方。</strong>一边是优秀工厂做得出好产品，却叩不开国际市场的门；一边是海外商家急需可靠货源，却不知道该找谁。在中国长大、在美国求学生活十余载，熟悉国际市场环境和商业模式，也看到了中间的这道缺口。2024 年创立 Rightrans，正是为了弥合这一缺口：让更多的好产品走向国际，让更多的商家买得放心。</p>
 <p style="margin: 0; font-size: 16px; line-height: 1.8; color: #4B5563">曾在公平贸易零售店担任销售，向各国顾客介绍并销售商品，讲解商品的产地、工艺与价值。同时对接 6–7 家供应商的库存和产品资料，从零售端了解供应商的运作。</p>
-<p style="margin: 0; font-size: 16px; line-height: 1.8; color: #4B5563">求学期间任学生学者协会副主席，三年间与各类赞助商逐家洽谈合作，从 30 多家商家和机构争取到 2.5 万多美元赞助。</p>
-<p style="margin: 0; font-size: 16px; line-height: 1.8; color: #4B5563">先后获得杜肯大学工商管理学士（2022）和霍夫斯特拉大学数字营销、研究与分析硕士（2026）。毕业项目为跨境电商需求预测：分析品类、定价、物流成本对销量的影响，最终形成 25 页选品与市场进入建议。</p>
+<p style="margin: 0; font-size: 16px; line-height: 1.8; color: #4B5563">曾在纽约 Northwell Health 从事质量数据分析工作，负责整理、核对和分析质量数据，跟踪问题改进，擅长以数据和事实说话。求学期间任学生学者协会副主席，从 30 多家商家和机构争取到 2.5 万多美元赞助。</p>
+<p style="margin: 0; font-size: 16px; line-height: 1.8; color: #4B5563">先后获得工商管理学士和数字营销、研究与分析硕士学位。毕业项目为跨境电商需求预测：分析品类、定价、物流成本对销量的影响，最终形成 25 页选品与市场进入建议。</p>
 </div>
 </div>
 </section><section id="contact" aria-labelledby="contact-h" style="background: #0F1B2D; color: #E8ECF2">
@@ -125,7 +128,7 @@ a{color:#9A3412}a:hover{color:#7C2D12}
 <div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
 <h2 id="contact-h" style="margin: 0; font-weight: 700; font-size: 42px; line-height: 1.2">提交您的需求</h2>
 <p style="margin: 0; font-size: 18px; line-height: 1.8; color: #B4BECD">请简要介绍贵公司及您的需求。<span class="rt-mbr">我们会在两个工作日内回复（美国东部时间）。</span></p>
-<div style="display: flex; flex-direction: column; gap: 8px; padding-top: 8px; font-size: 17px"><span style="color: #B4BECD; font-size: 15px">如需提交图纸、照片或规格书，请发送至：</span><a href="mailto:info@rightrans.com" style="color: #FDBA74">info@rightrans.com</a></div>
+<div style="display: flex; flex-direction: column; gap: 8px; padding-top: 8px; font-size: 17px"><span style="color: #B4BECD; font-size: 15px">如需提交图纸、照片或规格书，或有其他问题，请发送至：</span><a href="mailto:info@rightrans.com" style="color: #FDBA74">info@rightrans.com</a></div>
 </div>
 <form id="rt-form" aria-label="提交您的需求。" style="flex: 1 1 480px; min-width: 0; background: #FFFFFF; color: #111827; border-radius: 10px; padding: 32px; display: flex; flex-direction: column; gap: 18px">
 <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="display: none">
@@ -147,7 +150,7 @@ a{color:#9A3412}a:hover{color:#7C2D12}
 <script>
 (function(){
   var menu=document.getElementById('rt-menu');
-  function setMenu(open){ if(!menu) return; menu.hidden=!open; document.querySelectorAll('[data-action="open-menu"]').forEach(function(b){b.setAttribute('aria-expanded', open?'true':'false');}); document.body.style.overflow=open?'hidden':''; }
+  if(menu){ menu.hidden=false; } function setMenu(open){ if(!menu) return; menu.classList.toggle('rt-open',!!open); document.querySelectorAll('[data-action="open-menu"]').forEach(function(b){b.setAttribute('aria-expanded', open?'true':'false');}); document.body.style.overflow=open?'hidden':''; }
   document.addEventListener('click',function(e){
     var t=e.target.closest('[data-action]'); if(!t) return;
     var a=t.getAttribute('data-action');
@@ -206,13 +209,73 @@ a{color:#9A3412}a:hover{color:#7C2D12}
     var avail=window.innerHeight-h, blk=bot-top;
     var t=blk<=avail-32 ? top-h-(avail-blk)/2 : top-h-24;
     var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    window.scrollTo({top:Math.max(0,t),behavior:reduce?'auto':'smooth'});
+    if(window.rtScrollTo) window.rtScrollTo(Math.max(0,t)); else window.scrollTo(0,Math.max(0,t));
   });
 })();
 </script>
 <style>@media (min-width:641px){#top{flex-direction:column;align-items:center!important;justify-content:center;flex-wrap:nowrap!important}#top>div:first-child{flex:none!important;width:100%;align-items:center;text-align:center}#top>div:first-child>p{margin-inline:auto}.rt-profile{order:2;flex:none!important;width:100%;max-width:980px;margin-left:0!important;padding:18px 20px!important;box-sizing:border-box}.rt-cta{order:3;flex:none!important;width:100%}.rt-profile>div:first-child{display:none!important}.rt-profile dl{grid-template-columns:repeat(5,minmax(0,1fr))!important;grid-template-rows:auto auto;grid-auto-flow:column}.rt-profile dt,.rt-profile dd{border:0!important;text-align:center!important;padding:3px 10px!important;white-space:normal!important}.rt-profile dt{font-size:13px!important}.rt-profile dd{font-size:15px!important}.rt-profile dt:not(:first-of-type),.rt-profile dd:not(:first-of-type){border-left:1px solid #E5E2DA!important}.rt-profile>p{text-align:center;border-top:1px solid #EEEBE4;padding-top:12px}#top h1{font-size:clamp(40px,4.4vw,60px)!important}}@media (max-width:640px){#top>div:first-child>p{text-align:center}}</style>
 <script>
 (function(){var m={agency:1,sourcing:2,parts:3},k=new URLSearchParams(location.search).get('service'),sel=document.querySelector('#rt-form select[name=service]');if(sel&&m[k])sel.selectedIndex=m[k];})();
+</script>
+<script>
+(function(){
+  /* Slower in-page scrolling: 1.2s ease-in-out for anchor links; instant when reduced motion is on. */
+  var de=document.documentElement; de.style.scrollBehavior='auto';
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches, raf=0;
+  function ease(t){ return t<.5 ? 4*t*t*t : 1-Math.pow(-2*t+2,3)/2; }
+  window.rtScrollTo=function(y){
+    var start=window.pageYOffset, max=de.scrollHeight-window.innerHeight, end=Math.max(0,Math.min(y,max)), d=end-start, t0=null;
+    cancelAnimationFrame(raf);
+    if(reduce||Math.abs(d)<2){ window.scrollTo(0,end); return; }
+    function step(ts){ if(t0===null) t0=ts; var k=Math.min(1,(ts-t0)/1200); window.scrollTo(0,start+d*ease(k)); if(k<1) raf=requestAnimationFrame(step); }
+    raf=requestAnimationFrame(step);
+  };
+  ['wheel','touchstart','keydown'].forEach(function(ev){ window.addEventListener(ev,function(){ cancelAnimationFrame(raf); },{passive:true}); });
+  document.addEventListener('click',function(e){
+    if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey) return;
+    var a=e.target.closest('a[href*="#"]'); if(!a) return;
+    var u=new URL(a.getAttribute('href'),location.href);
+    if(u.pathname!==location.pathname||u.search!==location.search||!u.hash) return;
+    var id=decodeURIComponent(u.hash.slice(1)), el=document.getElementById(id); if(!el) return;
+    e.preventDefault();
+    var hd=document.querySelector('header'), hh=hd?hd.getBoundingClientRect().height:0;
+    var h=el.querySelector('.rt-sechead')||el.querySelector('h1,h2'), m=parseFloat(getComputedStyle(el).scrollMarginTop)||0;
+    function absTop(n){ var t=0; while(n){ t+=n.offsetTop; n=n.offsetParent; } return t; } /* layout position, ignores reveal transforms */
+    var y=id==='top'?0:(h ? absTop(h)-hh-28 : absTop(el)-m);
+    window.rtScrollTo(y);
+    try{ history.pushState(null,'',u.hash); }catch(_){}
+  });
+})();
+</script>
+<script>
+(function(){
+  /* Language switch keeps the reader's place: same block, same relative position. */
+  var hd=document.querySelector('header'); if(!hd) return;
+  var main=hd.parentElement;
+  function blocks(){ return [].filter.call(main.children,function(n){ return n!==hd && n.id!=='rt-menu' && n.tagName!=='SCRIPT' && n.offsetHeight>0; }); }
+  function absTop(n){ var t=0; while(n){ t+=n.offsetTop; n=n.offsetParent; } return t; }
+  document.querySelectorAll('header nav a').forEach(function(a){
+    var t=a.textContent.trim(); if(t!=='中文'&&t!=='English') return;
+    a.addEventListener('click',function(e){
+      if(e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey) return;
+      var ref=window.pageYOffset+hd.offsetHeight, bs=blocks(), i=0;
+      for(var k=0;k<bs.length;k++){ if(absTop(bs[k])<=ref) i=k; }
+      var b=bs[i], f=Math.max(0,Math.min(999,Math.round((ref-absTop(b))/Math.max(1,b.offsetHeight)*1000)));
+      e.preventDefault();
+      var url=a.getAttribute('href').split('#')[0]+'#pos-'+i+'-'+f;
+      var rm=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if(rm){ location.href=url; return; }
+      document.documentElement.classList.add('rt-leaving');
+      setTimeout(function(){ location.href=url; },600);
+    });
+  });
+  window.addEventListener('pageshow',function(){ document.documentElement.classList.remove('rt-leaving'); });
+  var m=/^#pos-(\d+)-(\d+)$/.exec(location.hash); if(!m) return;
+  function go(){ var bs=blocks(), b=bs[Math.min(+m[1],bs.length-1)]; if(!b) return;
+    window.scrollTo(0,Math.max(0,absTop(b)+b.offsetHeight*(+m[2]/1000)-hd.offsetHeight)); }
+  go(); requestAnimationFrame(go); window.addEventListener('load',go);
+  try{ history.replaceState(null,'',location.pathname+location.search); }catch(_){}
+})();
 </script>
 </body>
 </html>
