@@ -6,9 +6,12 @@
   setVar(); window.addEventListener('resize',setVar);
   /* products page: highlight the product line in view (left contents on desktop, dropdown on phones) */
   var toc=[].slice.call(document.querySelectorAll('.toc a[href^="#"]')), sel=document.getElementById('psel');
-  if(toc.length){ var secs=toc.map(function(c){return document.getElementById(c.getAttribute('href').slice(1));}), cur=-2;
-    var onScroll=function(){ var y=hh()+60, k=0; secs.forEach(function(s,i){ if(s&&s.getBoundingClientRect().top<=y) k=i; });
-      if(k===cur) return; cur=k; toc.forEach(function(c,i){ c.classList.toggle('on',i===k); }); if(sel) sel.selectedIndex=k; };
+  var cards=[].slice.call(document.querySelectorAll('.pcard'));
+  if(toc.length||cards.length){ var secs=toc.map(function(c){return document.getElementById(c.getAttribute('href').slice(1));}), cur=-2, curj=-2;
+    var pick=function(list,y){ var k=0; list.forEach(function(s,i){ if(s&&s.getBoundingClientRect().top<=y) k=i; }); return k; };
+    var onScroll=function(){ var y=hh()+60, k=pick(secs,y), j=pick(cards,y);
+      if(k!==cur){ cur=k; toc.forEach(function(c,i){ c.classList.toggle('on',i===k); }); }
+      if(j!==curj){ curj=j; if(sel&&cards[j]) sel.value=cards[j].id; } };
     window.addEventListener('scroll',onScroll,{passive:true}); window.addEventListener('resize',onScroll); onScroll();
     if(sel) sel.addEventListener('change',function(){ var el=document.getElementById(sel.value); if(el){ scrollToY(absTop(el)-hh()-16); try{history.replaceState(null,'','#'+sel.value);}catch(_){} } }); }
   /* header products dropdown: close after a choice until the pointer leaves */
