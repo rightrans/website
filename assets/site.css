@@ -134,10 +134,8 @@ main .card.lift,#services .card{text-align:center}
 .ctab{flex-direction:column;text-align:center;justify-content:center;padding:36px 24px!important}
 .ctab h2{font-size:26px!important}
 .clinks{justify-content:center}
-.ftr .cols{display:grid;grid-template-columns:1fr 1fr;gap:32px 16px;text-align:center}
+.ftr .cols{display:flex;flex-direction:column;align-items:center;gap:32px;text-align:center}
 .ftr .col{align-items:center}
-.ftr .col:first-child{grid-column:1/-1}
-.ftr .col:nth-child(2){grid-row:span 2}
 .ftr .bot{flex-direction:column;align-items:center;text-align:center}
 }
 /* quote form: optional details */
