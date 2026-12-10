@@ -17,7 +17,6 @@ p{text-wrap:pretty}
 @media (max-width:860px){.nav{display:none}.burger,.mright{display:inline-flex}.hdr .wrap{flex-wrap:nowrap;padding-top:12px;padding-bottom:12px}}
 html{scroll-padding-top:96px}
 [id]{scroll-margin-top:96px}
-.jump~section[id]{scroll-margin-top:160px}
 .btn{display:inline-block;text-decoration:none;background:#B4532A;color:#fff;padding:13px 22px;border-radius:6px;font-weight:600;border:0;font-size:16px;cursor:pointer;font-family:inherit}
 .btn:hover{background:#9B4421;color:#fff}
 .btn-o{display:inline-block;text-decoration:none;border:1.5px solid #14233C;color:#14233C;padding:12px 20px;border-radius:6px;font-weight:600}
@@ -53,14 +52,25 @@ label.f{display:flex;flex-direction:column;gap:6px;font-size:15px;font-weight:50
 .card,.btn,.btn-o,.btn-ow{transition:transform .8s ease,box-shadow .8s ease,background-color .8s ease}
 .card.lift:hover{transform:translateY(-4px);box-shadow:0 14px 32px rgba(15,27,45,.10)}
 .btn:hover,.btn-o:hover,.btn-ow:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(15,27,45,.18)}
-@supports (animation-timeline:view()){main>section:not(:first-child),main>div:not(:first-child):not(.jump){animation:rtUp linear both;animation-timeline:view();animation-range:entry 0% entry 35%}}
-/* product page jump bar: sticks under the header */
-.jump{position:sticky;top:var(--hh,77px);z-index:30;background:rgba(255,255,255,.97);border-bottom:1px solid #E4E0D8;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
-.jump .wrap{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding-top:14px;padding-bottom:14px}
-.jump .jl{font-size:14px;color:#5A6472;margin-right:6px;white-space:nowrap}
-.jump a{flex:none;white-space:nowrap;text-decoration:none;border:1px solid #C9C4BA;border-radius:999px;padding:8px 16px;font-size:14px;font-weight:500;background:#fff;transition:background-color .8s ease,color .8s ease,border-color .8s ease}
-.jump a.on{background:#14233C;border-color:#14233C;color:#fff}
-@media (max-width:860px){.jump .wrap{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-top:10px;padding-bottom:10px;padding-right:24px}.jump .wrap::-webkit-scrollbar{display:none}.jump .jl{display:none}}
+@supports (animation-timeline:view()){main>section:not(:first-child),.pcard{animation:rtUp linear both;animation-timeline:view();animation-range:entry 0% entry 35%}}
+/* products page: left table of contents on desktop, product dropdown on phones */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.pl{display:grid;grid-template-columns:220px minmax(0,1fr);gap:48px;align-items:start;padding-top:56px;padding-bottom:88px}
+.toc{position:sticky;top:calc(var(--hh,77px) + 32px);display:flex;flex-direction:column;border-left:2px solid #E4E0D8}
+.toc-t{padding-left:16px;margin-bottom:10px}
+.toc a{margin-left:-2px;padding:9px 0 9px 16px;border-left:2px solid transparent;text-decoration:none;color:#4A5462;font-size:15px;line-height:1.4;transition:color .8s ease,border-color .8s ease}
+.toc a.on{border-left-color:#B4532A;color:#14233C;font-weight:600}
+.toc a.tq{margin-top:14px;color:#A2461F;font-weight:600;border-left-color:transparent}
+.pc{display:flex;flex-direction:column;gap:24px;min-width:0}
+.pcard{background:#fff;border:1px solid #E4E0D8;border-radius:12px;padding:32px;display:flex;flex-wrap:wrap;gap:32px;align-items:flex-start;scroll-margin-top:calc(var(--hh,77px) + 24px)}
+.pimg{flex:1 1 240px;min-width:0;height:240px;background:#F7F5F0;border-radius:10px;display:flex;align-items:center;justify-content:center;padding:24px}
+.pimg img{max-height:100%;object-fit:contain}
+.ptxt{flex:999 1 380px;min-width:0}
+.jsel{display:none}
+@media (max-width:1023px){.pl{grid-template-columns:minmax(0,1fr);padding-top:24px}.toc{display:none}
+.jsel{display:block;position:sticky;top:var(--hh,69px);z-index:30;background:rgba(255,255,255,.97);border-bottom:1px solid #E4E0D8;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.jsel .wrap{padding-top:8px;padding-bottom:8px}.jsel select{width:100%;height:44px;padding:0 12px;font-weight:500;color:#14233C}
+.pcard{padding:20px;gap:20px;scroll-margin-top:calc(var(--hh,69px) + 76px)}.pimg{height:200px}}
 /* mobile side menu */
 #rt-menu{position:fixed;inset:0;z-index:50;display:flex;visibility:hidden;pointer-events:none;transition:visibility 0s linear .8s}
 #rt-menu.rt-open{visibility:visible;pointer-events:auto;transition:none}
