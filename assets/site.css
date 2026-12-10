@@ -17,6 +17,7 @@ p{text-wrap:pretty}
 @media (max-width:860px){.nav{display:none}.burger,.mright{display:inline-flex}.hdr .wrap{flex-wrap:nowrap;padding-top:12px;padding-bottom:12px}}
 html{scroll-padding-top:96px}
 [id]{scroll-margin-top:96px}
+.jump~section[id]{scroll-margin-top:160px}
 .btn{display:inline-block;text-decoration:none;background:#B4532A;color:#fff;padding:13px 22px;border-radius:6px;font-weight:600;border:0;font-size:16px;cursor:pointer;font-family:inherit}
 .btn:hover{background:#9B4421;color:#fff}
 .btn-o{display:inline-block;text-decoration:none;border:1.5px solid #14233C;color:#14233C;padding:12px 20px;border-radius:6px;font-weight:600}
@@ -52,7 +53,14 @@ label.f{display:flex;flex-direction:column;gap:6px;font-size:15px;font-weight:50
 .card,.btn,.btn-o,.btn-ow{transition:transform .8s ease,box-shadow .8s ease,background-color .8s ease}
 .card.lift:hover{transform:translateY(-4px);box-shadow:0 14px 32px rgba(15,27,45,.10)}
 .btn:hover,.btn-o:hover,.btn-ow:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(15,27,45,.18)}
-@supports (animation-timeline:view()){main>section:not(:first-child),main>div:not(:first-child){animation:rtUp linear both;animation-timeline:view();animation-range:entry 0% entry 35%}}
+@supports (animation-timeline:view()){main>section:not(:first-child),main>div:not(:first-child):not(.jump){animation:rtUp linear both;animation-timeline:view();animation-range:entry 0% entry 35%}}
+/* product page jump bar: sticks under the header */
+.jump{position:sticky;top:var(--hh,77px);z-index:30;background:rgba(255,255,255,.97);border-bottom:1px solid #E4E0D8;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.jump .wrap{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding-top:14px;padding-bottom:14px}
+.jump .jl{font-size:14px;color:#5A6472;margin-right:6px;white-space:nowrap}
+.jump a{flex:none;white-space:nowrap;text-decoration:none;border:1px solid #C9C4BA;border-radius:999px;padding:8px 16px;font-size:14px;font-weight:500;background:#fff;transition:background-color .8s ease,color .8s ease,border-color .8s ease}
+.jump a.on{background:#14233C;border-color:#14233C;color:#fff}
+@media (max-width:860px){.jump .wrap{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-top:10px;padding-bottom:10px;padding-right:24px}.jump .wrap::-webkit-scrollbar{display:none}.jump .jl{display:none}}
 /* mobile side menu */
 #rt-menu{position:fixed;inset:0;z-index:50;display:flex;visibility:hidden;pointer-events:none;transition:visibility 0s linear .8s}
 #rt-menu.rt-open{visibility:visible;pointer-events:auto;transition:none}

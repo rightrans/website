@@ -1,7 +1,15 @@
 (function(){
   var de=document.documentElement, reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var hd=document.querySelector('.hdr');
-  function hh(){ return hd?hd.getBoundingClientRect().height:0; }
+  var hd=document.querySelector('.hdr'), jb=document.querySelector('.jump');
+  function hh(){ return (hd?hd.getBoundingClientRect().height:0)+(jb?jb.getBoundingClientRect().height:0); }
+  function setVar(){ if(hd) de.style.setProperty('--hh',hd.getBoundingClientRect().height+'px'); }
+  setVar(); window.addEventListener('resize',setVar);
+  /* highlight the product line in view; keep its chip visible in the bar */
+  if(jb){ var chips=[].slice.call(jb.querySelectorAll('a[href^="#"]')), secs=chips.map(function(c){return document.getElementById(c.getAttribute('href').slice(1));}), cur=-1;
+    var onScroll=function(){ var y=hh()+40, k=-1; secs.forEach(function(s,i){ if(s&&s.getBoundingClientRect().top<=y) k=i; });
+      if(k===cur) return; cur=k; chips.forEach(function(c,i){ c.classList.toggle('on',i===k); });
+      if(k>=0){ var c=chips[k], w=c.parentElement; if(w.scrollWidth>w.clientWidth) w.scrollTo({left:c.offsetLeft-24,behavior:reduce?'auto':'smooth'}); } };
+    window.addEventListener('scroll',onScroll,{passive:true}); onScroll(); }
   /* mobile side menu, 0.8s */
   var menu=document.getElementById('rt-menu');
   function setMenu(o){ if(!menu) return; menu.classList.toggle('rt-open',!!o); document.querySelectorAll('[data-action="open-menu"]').forEach(function(b){b.setAttribute('aria-expanded',o?'true':'false');}); document.body.style.overflow=o?'hidden':''; }
