@@ -125,7 +125,7 @@ main h2.h2+p.p{text-align:center}
 #products>div[style*="space-between"]{flex-direction:column!important;align-items:center!important;justify-content:center!important;text-align:center}
 #order h2,#order>.wrap>a{text-align:center;display:block}
 #about>div:first-child{text-align:center}
-#about>div:last-child>a{display:block!important;text-align:right}
+#about>div:last-child>a{display:block!important;text-align:center}
 main .card.lift,#services .card{text-align:center}
 .pcat-h{align-items:center;text-align:center}
 .spick a{text-align:center;align-items:center}
@@ -138,9 +138,23 @@ main .card.lift,#services .card{text-align:center}
 .ftr .col{align-items:center}
 .ftr .bot{flex-direction:column;align-items:center;text-align:center}
 }
-/* manufacturers page: section titles, short lines, short cards and steps centered; lists, table and form fields stay left */
-.mfr h2.h2,.mfr h2.h2+p.p,.mfr .mc,.mfr .mcg>div{text-align:center}
-.mfr .mcg>div[style*="flex-direction:column"]{align-items:center}
+/* phones, whole site: one alignment rule. Centered: banners, eyebrows, headings, short intros and lines, short cards, steps, buttons and button rows.
+   Left: long paragraphs (.lp), lists, tables, forms, FAQ, and any card that holds a list or a long paragraph. */
+@media (max-width:640px){
+main{text-align:center}
+main [style*="max-width"]{margin-left:auto!important;margin-right:auto!important}
+main .lp,main ul,main ol,main dl,main table,main form,main .faq,main .qx,main .card:has(ul),main .card:has(.lp),main .card:has(form){text-align:left}
+.hero .lp,.band-img .lp{text-align:center}
+main .lt{text-align:left;width:fit-content;max-width:100%;margin-left:auto;margin-right:auto}
+main ul:not(.card ul):not(.pcard ul){width:fit-content;max-width:100%;margin-left:auto!important;margin-right:auto!important}
+.ocard .ohd{align-items:center;text-align:center}
+main div:has(>.step-n){text-align:left}
+main .pcard:has(ul),main .rlinks,main .prose p,main .card:has(ul) :is(h2,h3,h4){text-align:left}
+main .card:has(ul) div[style*="flex-wrap:wrap"],main .pcard:has(ul) div[style*="flex-wrap:wrap"]{justify-content:flex-start}
+main .card:has(ul) .btn,main .card:has(ul) .btn-o,main .pcard:has(ul) .btn,main .pcard:has(ul) .btn-o{align-self:flex-start!important}
+main .btn,main .btn-o,main .btn-ow{align-self:center!important}
+main div[style*="flex-wrap:wrap"]:not(form div){justify-content:center}
+}
 /* quote form: optional details */
 .qx{border:1px solid #E4E0D8;border-radius:10px;background:#FBFAF7}
 .qx summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;padding:14px 18px;font-weight:600;color:#14233C}
