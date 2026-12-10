@@ -133,6 +133,7 @@ main .card.lift,#services .card{text-align:center}
 .apts>div{text-align:center}
 .ctab{flex-direction:column;text-align:center;justify-content:center;padding:36px 24px!important}
 .ctab h2{font-size:26px!important}
+.clinks{justify-content:center}
 }
 /* quote form: optional details */
 .qx{border:1px solid #E4E0D8;border-radius:10px;background:#FBFAF7}
