@@ -1,31 +1,32 @@
-# Rightrans Inc. — 公司网站 / Company website
+# Rightrans Inc. — 公司网站 / Company website (v2)
 
-rightrans.com 的网站源文件。**目前是草稿，尚未上线**（GitHub Pages 未开启）。
+rightrans.com 的网站源文件。纯静态 HTML，托管在 GitHub Pages。
 
 ## 页面结构
 
-| 文件 | 页面 |
-|---|---|
-| `index.html` / `zh.html` | 首页（英文 / 中文）：公司介绍、三项服务、为什么选我们、联系表单 |
-| `agency.html` / `zh-agency.html` | 服务一：美国销售代理（帮国内厂商把产品卖进美国） |
-| `sourcing.html` / `zh-sourcing.html` | 服务二：中国采购（帮美国企业在国内找货源） |
-| `parts.html` / `zh-parts.html` | 服务三：老旧件替代（停产、难买零件的替代品） |
-| `design/` | 设计稿源文件（Claude 设计画布格式，`.dc.html`），网站不直接使用 |
+| 英文 | 中文 | 页面 |
+|---|---|---|
+| `index.html` | `zh/index.html` | 首页：标语、六条产品线、发零件号询价、服务、订购流程、关于我们 |
+| `products.html` | `zh/products.html` | 产品：六条产品线的介绍、类型和应用 |
+| `services.html` | `zh/services.html` | 服务：老旧件替代、中国采购、维修与修复 |
+| `manufacturers.html` | `zh/manufacturers.html` | 厂家合作：经销和代理两种模式 |
+| `quote.html` | `zh/quote.html` | 在线询价表单 |
+| `privacy.html` | `zh/privacy.html` | 隐私政策 |
+| `thanks.html` | `zh/thanks.html` | 提交询价后的感谢页（不被搜索引擎收录） |
 
-纯静态 HTML，无需构建：每个页面一个文件，样式写在页面内，菜单和下拉用页面底部的一小段 JavaScript。字体来自 Google Fonts。
+- 共用样式：`assets/site.css`；图片：`assets/img/`
+- 搜索引擎：`sitemap.xml`、`robots.txt`；每页有标题、描述和中英文对应关系
+- `CNAME`：自定义域名 rightrans.com
+- `design/`：第一版的设计稿源文件，网站不使用
 
-## 已实现的功能
+## 询价表单
 
-- 顶部导航栏固定在页面顶部；"服务内容"鼠标悬停展开三个子页面
-- 左上角三条横线打开侧边菜单（不含语言切换；语言切换只在顶部）
-- 所有"联系我们"链接都跳到首页的联系表单（`#contact`）；"首页"回到首页顶部
-- 动画：开场标题淡入、卡片和按钮悬停上浮、滚动时内容浮现（系统开启"减少动态效果"时自动关闭）
-- 中英文页面一一对应，可互相切换
+表单通过 FormSubmit（formsubmit.co）发到 info@rightrans.com，不需要注册。
+**第一次有人提交后，FormSubmit 会发一封确认邮件到 info@（进 zyu@ 收件箱），点里面的链接激活后才开始正常转发。**
 
-## 上线前待办
+## 待办
 
-1. **重写文字**：现有文字偏笼统，需要补充公司的真实信息（代理的产品、创始人背景、目标客户、老旧件针对的设备类型）后重写全站文字。
-2. **填写占位内容**：搜索 `[填写`、`[YOUR`，包括价格、佣金条款和微信号。
-3. **联系表单**：目前只是界面，提交后不会发送。需要接一个表单服务（例如 Formspree），或改成 `mailto:` 链接。
-4. **确认承诺**：页面写了"两个工作日内回复"，确认能做到再保留。
-5. **开启 GitHub Pages** 并把 rightrans.com 指向它。修改域名 DNS 时，只改网站相关的记录（A / CNAME），**不要动 MX、SPF、DKIM、DMARC 等邮件记录**，否则公司邮箱会失效。
+- 正通授权书签好后：加品牌名和"授权经销商"字样
+- 换高清产品图（现在的图来自正通 2023 英文画册）
+- 有了正通的英文样本后，在产品页挂规格资料 PDF
+- 修改域名 DNS 时只动网站的 A / CNAME 记录，**不要动 MX、SPF、DKIM、DMARC 等邮件记录**
