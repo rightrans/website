@@ -61,3 +61,9 @@
     go(); requestAnimationFrame(go); window.addEventListener('load',go);
     try{ history.replaceState(null,'',location.pathname+location.search); }catch(_){} }
 })();
+
+/* quote form: carry the part number typed on the home page */
+(function(){
+  var t=document.querySelector('textarea[name="part"]'); if(!t||t.value) return;
+  try{ var v=new URLSearchParams(location.search).get('part'); if(v) t.value=v.slice(0,200); }catch(_){}
+})();
