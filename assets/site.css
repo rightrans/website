@@ -53,6 +53,19 @@ label.f{display:flex;flex-direction:column;gap:6px;font-size:15px;font-weight:50
 .card.lift:hover{transform:translateY(-4px);box-shadow:0 14px 32px rgba(15,27,45,.10)}
 .btn:hover,.btn-o:hover,.btn-ow:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(15,27,45,.18)}
 @supports (animation-timeline:view()){main>section:not(:first-child),.pcard{animation:rtUp linear both;animation-timeline:view();animation-range:entry 0% entry 35%}}
+/* products dropdown in the header */
+.dd{position:relative;display:inline-flex;align-items:center}
+.dd>a{display:inline-flex;align-items:center;gap:6px}
+.dd .chev{transition:transform .8s cubic-bezier(.22,1,.36,1)}
+.ddp{position:absolute;left:-28px;top:100%;padding-top:18px;visibility:hidden;opacity:0;transform:translate3d(0,8px,0);transition:opacity .3s ease,transform .3s ease,visibility 0s linear .3s;z-index:60}
+.ddi{min-width:300px;background:#14233C;border-top:3px solid #B4532A;border-radius:0 0 10px 10px;box-shadow:0 18px 40px rgba(15,27,45,.22);padding:12px 0}
+.ddi a{display:block;padding:12px 28px;color:#fff;text-decoration:none;font-size:15px;font-weight:500;white-space:nowrap;transition:color .3s ease}
+.ddi a:hover,.ddi a:focus-visible{color:#F0A15E}
+.ddi a.all{color:#C9D2DF;font-size:13px;letter-spacing:.06em;text-transform:uppercase;padding-bottom:10px;margin-bottom:6px;border-bottom:1px solid #23324A}
+.dd:hover .ddp,.dd:focus-within .ddp{visibility:visible;opacity:1;transform:none;transition:opacity .3s ease,transform .3s ease}
+.dd:hover .chev,.dd:focus-within .chev{transform:rotate(180deg)}
+.dd.shut .ddp{visibility:hidden;opacity:0;transition:none}
+.dd.shut .chev{transform:none}
 /* products page: left table of contents on desktop, product dropdown on phones */
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .pl{display:grid;grid-template-columns:220px minmax(0,1fr);gap:48px;align-items:start;padding-top:56px;padding-bottom:88px}

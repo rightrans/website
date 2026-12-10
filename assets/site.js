@@ -11,6 +11,8 @@
       if(k===cur) return; cur=k; toc.forEach(function(c,i){ c.classList.toggle('on',i===k); }); if(sel) sel.selectedIndex=k; };
     window.addEventListener('scroll',onScroll,{passive:true}); window.addEventListener('resize',onScroll); onScroll();
     if(sel) sel.addEventListener('change',function(){ var el=document.getElementById(sel.value); if(el){ scrollToY(absTop(el)-hh()-16); try{history.replaceState(null,'','#'+sel.value);}catch(_){} } }); }
+  /* header products dropdown: close after a choice until the pointer leaves */
+  [].forEach.call(document.querySelectorAll('.dd'),function(d){ d.addEventListener('click',function(e){ if(e.target.closest('.ddp')){ d.classList.add('shut'); if(document.activeElement) document.activeElement.blur(); } }); d.addEventListener('mouseleave',function(){ d.classList.remove('shut'); }); });
   /* mobile side menu, 0.8s */
   var menu=document.getElementById('rt-menu');
   function setMenu(o){ if(!menu) return; menu.classList.toggle('rt-open',!!o); document.querySelectorAll('[data-action="open-menu"]').forEach(function(b){b.setAttribute('aria-expanded',o?'true':'false');}); document.body.style.overflow=o?'hidden':''; }
