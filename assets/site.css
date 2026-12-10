@@ -200,3 +200,23 @@ footer a.fmf{color:#F0A27F !important;font-weight:600}
 .rt-noanim main{animation:rtLangIn 1.2s cubic-bezier(.25,.6,.3,1) both}
 .rt-leaving main,.rt-leaving footer{opacity:0;transform:translateY(-6px);transition:opacity .6s ease,transform .6s ease}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* product line pages: breadcrumb, quick links, spec and download placeholders, related lines */
+.crumb{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px;color:#C9D2DF}
+.crumb a{color:#F0A27F;text-decoration:none;font-weight:600}
+.crumb a:hover{color:#fff}
+.hchips{list-style:none;margin:28px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.hchips a{display:inline-block;border:1px solid rgba(255,255,255,.45);border-radius:999px;padding:9px 16px;font-size:15px;color:#fff;text-decoration:none;transition:background-color .8s ease,border-color .8s ease}
+.hchips a:hover{background:rgba(255,255,255,.12);border-color:#fff;color:#fff}
+.plist{display:flex;flex-direction:column;gap:20px}
+.tbox{margin-top:24px;border:1.5px dashed #D9A441;background:#FFF8E6;border-radius:12px;padding:24px 28px;display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center}
+.tbox p{margin:0;flex:1 1 320px;font-size:16px;line-height:1.6;color:#3E4855}
+.todo{display:inline-block;flex:none;background:#D9A441;color:#3A2A05;font-size:13px;font-weight:600;border-radius:999px;padding:4px 12px;letter-spacing:.04em}
+.dlist{list-style:none;margin:24px 0 0;padding:0;border-top:1px solid #E4E0D8}
+.dlist li{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;padding:16px 0;border-bottom:1px solid #E4E0D8;font-size:16px;color:#14233C;font-weight:500}
+.rlinks{margin-top:24px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.rlinks a{display:flex;justify-content:space-between;align-items:center;gap:16px;background:#fff;border:1px solid #E4E0D8;border-radius:12px;padding:22px;text-decoration:none;color:#14233C;font-size:17px;transition:border-color .8s ease,box-shadow .8s ease}
+.rlinks a:hover{border-color:#B4532A;box-shadow:0 10px 28px rgba(15,27,45,.08)}
+.rlinks a span{color:#A2461F;font-weight:600}
+.pmore{align-self:flex-start;font-weight:600;font-size:15px;color:#A2461F;text-decoration:none}
+@media (max-width:860px){.rlinks{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:640px){.crumb,.hchips{justify-content:center}.pmore{align-self:center}.tbox{padding:20px}}
