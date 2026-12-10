@@ -66,6 +66,9 @@ label.f{display:flex;flex-direction:column;gap:6px;font-size:15px;font-weight:50
 .dd:hover .chev,.dd:focus-within .chev{transform:rotate(180deg)}
 .dd.shut .ddp{visibility:hidden;opacity:0;transition:none}
 .dd.shut .chev{transform:none}
+/* home about: four points, two by two */
+.apts{margin-top:36px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 40px}
+@media (max-width:640px){.apts{grid-template-columns:minmax(0,1fr)}}
 /* products page: left table of contents on desktop, product dropdown on phones */
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .pl{display:grid;grid-template-columns:220px minmax(0,1fr);gap:48px;align-items:start;padding-top:56px;padding-bottom:88px}
