@@ -30,6 +30,9 @@ html{scroll-padding-top:96px}
 .hero{background:linear-gradient(90deg,rgba(14,24,41,.72) 0%,rgba(20,35,60,.45) 45%,rgba(20,35,60,0) 100%),url(img/hero-lathe.jpg) center 45%/cover no-repeat #14233C;color:#fff}
 .hero h1,.hero p{text-shadow:0 2px 14px rgba(0,0,0,.55)}
 .band{background:#14233C;color:#fff}
+.band-img{position:relative;background-color:#14233C;background-size:cover;background-position:center;background-repeat:no-repeat}
+.band-img>.wrap{position:relative}
+@media (max-width:640px){.band-img:before{content:"";position:absolute;inset:0;background:rgba(14,24,41,.42)}}
 .step-n{flex:none;width:32px;height:32px;border-radius:16px;background:#14233C;color:#fff;display:flex;align-items:center;justify-content:center;font-size:14px}
 .ftr{background:#0E1829;color:#AEB7C4;font-size:14px}
 .ftr a{color:#AEB7C4}.ftr a:hover{color:#fff}
