@@ -113,6 +113,27 @@ label.f{display:flex;flex-direction:column;gap:6px;font-size:15px;font-weight:50
 /* home about: four points, two by two */
 .apts{margin-top:36px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 40px}
 @media (max-width:640px){.apts{grid-template-columns:minmax(0,1fr)}}
+/* phones: center headings, short intros, single buttons and short cards; long text, lists and forms stay left */
+@media (max-width:640px){
+.hero .wrap,.band .wrap{text-align:center}
+.hero .wrap>div{margin-left:auto;margin-right:auto}
+.hero h1,.hero p,.band h1,.band p{margin-left:auto!important;margin-right:auto!important}
+.hero .rt-d4{justify-content:center}
+main .eyebrow{text-align:center}
+main h2.h2{text-align:center}
+main h2.h2+p.p{text-align:center}
+#products>div[style*="space-between"]{flex-direction:column;align-items:center;text-align:center}
+#order h2,#order>.wrap>a{text-align:center;display:block}
+#about>div:first-child{text-align:center}
+#about>div:last-child>a{display:block;text-align:center}
+main .card.lift,#services .card{text-align:center}
+.pcat-h{align-items:center;text-align:center}
+.spick a{text-align:center;align-items:center}
+.ohome li{flex-direction:column!important;align-items:center;text-align:center}
+.apts>div{text-align:center}
+.ctab{flex-direction:column;text-align:center;justify-content:center;padding:36px 24px!important}
+.ctab h2{font-size:26px!important}
+}
 /* quote form: optional details */
 .qx{border:1px solid #E4E0D8;border-radius:10px;background:#FBFAF7}
 .qx summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;padding:14px 18px;font-weight:600;color:#14233C}
