@@ -219,14 +219,6 @@ footer a.fmf{color:#F0A27F !important;font-weight:600}
 @media (max-width:860px){.rlinks{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:640px){.crumb,.hchips{justify-content:center}.pmore{align-self:center}.tbox{padding:20px}}
 
-/* home: part-number box in the first screen */
-.pnf{display:flex;gap:10px;max-width:560px}
-.pnf input{flex:1;min-width:0;height:50px;padding:0 16px;border-radius:6px;border:1px solid rgba(255,255,255,.4);background:#fff;color:#14233C;font-family:inherit;font-size:16px}
-.pnf input:focus{outline:2px solid #F0A27F;outline-offset:2px}
-.pnf .btn{flex:none}
-.hlink{display:inline-block;margin-top:16px;color:#fff;font-weight:600;text-decoration:none;text-shadow:0 2px 14px rgba(0,0,0,.55)}
-.hlink:hover{color:#F0A27F}
-@media (max-width:640px){.pnf{flex-direction:column;margin-left:auto;margin-right:auto}.pnf .btn{width:100%}}
 /* products page: two cards per row on desktop; a lone last card keeps the wide layout */
 @media (min-width:1024px){
 .pc .pcat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:stretch}
