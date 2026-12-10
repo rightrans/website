@@ -138,6 +138,9 @@ main .card.lift,#services .card{text-align:center}
 .ftr .col{align-items:center}
 .ftr .bot{flex-direction:column;align-items:center;text-align:center}
 }
+/* manufacturers page: section titles, short lines, short cards and steps centered; lists, table and form fields stay left */
+.mfr h2.h2,.mfr h2.h2+p.p,.mfr .mc,.mfr .mcg>div{text-align:center}
+.mfr .mcg>div[style*="flex-direction:column"]{align-items:center}
 /* quote form: optional details */
 .qx{border:1px solid #E4E0D8;border-radius:10px;background:#FBFAF7}
 .qx summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;padding:14px 18px;font-weight:600;color:#14233C}
