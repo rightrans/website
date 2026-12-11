@@ -94,11 +94,11 @@
 })();
 
 /* Visitor statistics (Cloudflare Web Analytics, cookie-free).
-   Off while CF_TOKEN is empty: paste the site token from the Cloudflare dashboard between the quotes to turn it on. */
+   CF_TOKEN is the public site token from the Cloudflare Web Analytics dashboard; set it to '' to turn statistics off. */
 (function(){
-  var CF_TOKEN='';
+  var CF_TOKEN='bae181cae2cf48339015ad6cc535554c';
   if(!CF_TOKEN) return;
-  var s=document.createElement('script'); s.defer=true;
+  var s=document.createElement('script'); s.type='module';
   s.src='https://static.cloudflareinsights.com/beacon.min.js';
   s.setAttribute('data-cf-beacon',JSON.stringify({token:CF_TOKEN}));
   document.head.appendChild(s);
