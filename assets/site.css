@@ -250,3 +250,12 @@ footer a.fmf{color:#F0A27F !important;font-weight:600}
 .pc .pcard:nth-child(even):last-child .ptxt{flex:999 1 380px;width:auto}
 .pc .pcard:nth-child(even):last-child h3{font-size:28px!important}
 }
+@media (max-width:640px){
+.hgrid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important}
+.hgrid>.card>a:first-child{height:118px!important;padding:10px!important}
+.hgrid>.card>div{padding:12px 10px 14px!important;gap:6px!important}
+.hgrid h3{font-size:16px!important;line-height:1.3}
+.hgrid p{display:none}
+.hgrid .clinks{margin-top:2px!important;font-size:14px!important;justify-content:center}
+.hgrid .clinks a[href^="quote.html"]{display:none}
+}
