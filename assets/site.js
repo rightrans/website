@@ -86,7 +86,7 @@
   [].forEach.call(document.querySelectorAll('article.pcard'),function(c){
     var h=c.querySelector('.ptxt h3'); if(!h) return;
     var b=document.createElement('button'); b.type='button'; b.className='pctog'; b.setAttribute('aria-expanded','false'); b.textContent=open;
-    h.insertAdjacentElement('afterend',b); c.classList.add('pc-col');
+    (h.closest('.ph')||h).insertAdjacentElement('afterend',b); c.classList.add('pc-col');
     b.addEventListener('click',function(){ var o=c.classList.toggle('pc-col'); b.setAttribute('aria-expanded',o?'false':'true'); b.textContent=o?open:shut; });
   });
   var t=location.hash&&document.getElementById(location.hash.slice(1));
