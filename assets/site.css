@@ -226,6 +226,7 @@ footer a.fmf{color:#F0A27F !important;font-weight:600}
 .tbox{margin-top:24px;border:1.5px dashed #D9A441;background:#FFF8E6;border-radius:12px;padding:24px 28px;display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center}
 .tbox p{margin:0;flex:1 1 320px;font-size:16px;line-height:1.6;color:#3E4855}
 .todo{display:inline-block;flex:none;background:#D9A441;color:#3A2A05;font-size:13px;font-weight:600;border-radius:999px;padding:4px 12px;letter-spacing:.04em}
+.avail{display:inline-block;flex:none;background:#E6EEF7;color:#14233C;font-size:13px;font-weight:600;border-radius:999px;padding:4px 12px;letter-spacing:.02em}
 .dlist{list-style:none;margin:24px 0 0;padding:0;border-top:1px solid #E4E0D8}
 .dlist li{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;padding:16px 0;border-bottom:1px solid #E4E0D8;font-size:16px;color:#14233C;font-weight:500}
 .rlinks{margin-top:24px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
