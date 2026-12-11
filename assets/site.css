@@ -162,6 +162,17 @@ main div[style*="flex-wrap:wrap"]:not(form div){justify-content:center}
 .qprep-i p{margin:8px 0 0;font-size:16px;line-height:1.55;color:#3E4855}
 @media (max-width:1023px){.qprep{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:640px){.qprep{grid-template-columns:minmax(0,1fr);gap:20px}}
+/* manufacturers: what we look for, three columns with a top rule (same as the process steps) */
+.mfset{margin-top:28px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.mfi{border-top:2px solid #14233C;padding-top:18px}
+@media (max-width:1023px){.mfset{grid-template-columns:minmax(0,1fr);gap:24px}}
+@media (max-width:640px){main .mfi p,main .mfi ul{text-align:left}main .mfset ul{width:auto;margin-left:0!important}}
+/* forms: form + side panel, field rows in equal columns */
+.fwrap{margin-top:24px;display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:48px;align-items:start}
+.fside{display:flex;flex-direction:column;gap:20px;padding-top:8px}
+.frow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+@media (max-width:1023px){.fwrap{grid-template-columns:minmax(0,1fr);gap:40px}}
+@media (max-width:640px){.frow{grid-template-columns:minmax(0,1fr)}}
 /* quote form: optional details */
 .qx{border:1px solid #E4E0D8;border-radius:10px;background:#FBFAF7}
 .qx summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;padding:14px 18px;font-weight:600;color:#14233C}

@@ -55,8 +55,8 @@
 <div class="eyebrow rt-hero rt-d1">在线询价</div>
 <h1 class="rt-hero rt-d2" style="margin:12px 0 0;font-size:36px;line-height:1.2;color:#14233C">告诉我们您需要什么零件</h1>
 <p style="margin:16px 0 0;font-size:18px;line-height:1.6;color:#3E4855;max-width:640px">必填只有三项。有零件号、铭牌照片或图纸，报价会更快更准。</p>
-<div style="margin-top:40px;display:flex;flex-wrap:wrap;gap:40px;align-items:flex-start">
-<form class="card" action="https://formsubmit.co/info@rightrans.com" method="POST" enctype="multipart/form-data" style="flex:999 1 520px;min-width:0;padding:32px;display:flex;flex-direction:column;gap:20px">
+<div class="fwrap" style="margin-top:40px">
+<form class="card" action="https://formsubmit.co/info@rightrans.com" method="POST" enctype="multipart/form-data" style="padding:32px;display:flex;flex-direction:column;gap:20px">
 <input type="hidden" name="_subject" value="网站新询价（中文页）">
 <input type="hidden" name="_next" value="https://rightrans.com/zh/thanks.html">
 <input type="hidden" name="_template" value="table">
@@ -64,30 +64,30 @@
 <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
 <label class="f">零件号或产品描述<textarea class="inp" name="part" rows="3" required placeholder="例如：蛇形弹簧联轴器 1070T，或铭牌上的零件号" style="resize:vertical"></textarea></label>
 <label class="f">铭牌照片、零件照片或图纸（选填，最大 5 MB）<input class="inp" type="file" name="attachment" accept="image/*,.pdf" style="background:#F7F5F0"></label>
-<div style="display:flex;flex-wrap:wrap;gap:20px">
-<label class="f" style="flex:1 1 140px">数量<input class="inp" type="text" name="quantity" required></label>
-<label class="f" style="flex:3 1 260px">邮箱<input class="inp" type="email" name="email" required autocomplete="email"></label>
+<div class="frow">
+<label class="f">数量<input class="inp" type="text" name="quantity" required></label>
+<label class="f">邮箱<input class="inp" type="email" name="email" required autocomplete="email"></label>
 </div>
 <label class="f">电话（选填）<input class="inp" type="tel" name="phone" autocomplete="tel"></label>
 <details class="qx"><summary>补充信息（选填）</summary><div class="qxb">
 <p style="margin:0;font-size:15px;color:#5A6472">不是必填，但每多一项，报价就更准。</p>
-<div style="display:flex;flex-wrap:wrap;gap:20px">
-<label class="f" style="flex:1 1 220px">公司名称<input class="inp" type="text" name="company" autocomplete="organization"></label>
-<label class="f" style="flex:1 1 220px">收货地点（州或邮编）<input class="inp" type="text" name="ship_to"></label></div>
-<div style="display:flex;flex-wrap:wrap;gap:20px">
-<label class="f" style="flex:1 1 220px">需要日期<input class="inp" type="date" name="needed_by"></label>
-<label class="f" style="flex:1 1 220px">是否接受替代件<select class="inp" name="alternatives"><option value="" selected>—</option><option>只要原厂件</option><option>可以接受同等替代件</option><option>不确定</option></select></label></div>
+<div class="frow">
+<label class="f">公司名称<input class="inp" type="text" name="company" autocomplete="organization"></label>
+<label class="f">收货地点（州或邮编）<input class="inp" type="text" name="ship_to"></label></div>
+<div class="frow">
+<label class="f">需要日期<input class="inp" type="date" name="needed_by"></label>
+<label class="f">是否接受替代件<select class="inp" name="alternatives"><option value="" selected>—</option><option>只要原厂件</option><option>可以接受同等替代件</option><option>不确定</option></select></label></div>
 <div class="qxa"><div class="qxt">联轴器 / 万向轴选型数据</div>
-<div style="display:flex;flex-wrap:wrap;gap:16px 20px">
-<label class="f" style="flex:1 1 180px">功率或扭矩<input class="inp" type="text" name="power_or_torque" placeholder="hp / kW / N·m"></label>
-<label class="f" style="flex:1 1 140px">转速（rpm）<input class="inp" type="text" name="speed_rpm"></label>
-<label class="f" style="flex:1 1 200px">两端轴径<input class="inp" type="text" name="shaft_diameters" placeholder="mm / in"></label>
-<label class="f" style="flex:1 1 220px">连接的设备<input class="inp" type="text" name="connected_equipment" placeholder="例如：电机带减速机"></label>
+<div class="frow">
+<label class="f">功率或扭矩<input class="inp" type="text" name="power_or_torque" placeholder="hp / kW / N·m"></label>
+<label class="f">转速（rpm）<input class="inp" type="text" name="speed_rpm"></label>
+<label class="f">两端轴径<input class="inp" type="text" name="shaft_diameters" placeholder="mm / in"></label>
+<label class="f">连接的设备<input class="inp" type="text" name="connected_equipment" placeholder="例如：电机带减速机"></label>
 </div></div></div></details>
 <button class="btn" type="submit" style="align-self:flex-start;padding:14px 28px">提交询价</button>
 <p style="margin:0;font-size:13px;color:#5A6472">您的信息只用于回复本次询价。详见 <a href="privacy.html">隐私政策</a>.</p>
 </form>
-<aside style="flex:1 1 300px;min-width:0;display:flex;flex-direction:column;gap:20px;padding-top:8px">
+<aside class="fside">
 <h2 style="margin:0;font-size:22px;color:#14233C">提交之后</h2>
 <div class="lt" style="display:flex;gap:14px;width:100%"><span class="step-n">1</span><div><div style="font-weight:600;font-size:16px;color:#14233C">确认收到</div><div style="margin-top:4px;font-size:15px;line-height:1.55;color:#4A5462">通常 1 个工作日内邮件确认（美国东部时间）。</div></div></div><div class="lt" style="display:flex;gap:14px;width:100%"><span class="step-n">2</span><div><div style="font-weight:600;font-size:16px;color:#14233C">书面报价</div><div style="margin-top:4px;font-size:15px;line-height:1.55;color:#4A5462">通常 3 个工作日内书面回复价格、交期和交货条款，如有延迟会提前告知。</div></div></div><div class="lt" style="display:flex;gap:14px;width:100%"><span class="step-n">3</span><div><div style="font-weight:600;font-size:16px;color:#14233C">有结果就告诉您</div><div style="margin-top:4px;font-size:15px;line-height:1.55;color:#4A5462">如果我们供不了货，也找不到替代品，会尽快明确告诉您。</div></div></div>
 <p style="margin:8px 0 0;font-size:15px;color:#4A5462">习惯用邮件？把以上信息发到 <a href="mailto:info@rightrans.com">info@rightrans.com</a></p>

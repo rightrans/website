@@ -55,8 +55,8 @@
 <div class="eyebrow rt-hero rt-d1">REQUEST A QUOTE</div>
 <h1 class="rt-hero rt-d2" style="margin:12px 0 0;font-size:36px;line-height:1.2;color:#14233C">Tell us which part you need.</h1>
 <p style="margin:16px 0 0;font-size:18px;line-height:1.6;color:#3E4855;max-width:640px">Three fields are required. A part number, nameplate photo or drawing makes the quote faster and more accurate.</p>
-<div style="margin-top:40px;display:flex;flex-wrap:wrap;gap:40px;align-items:flex-start">
-<form class="card" action="https://formsubmit.co/info@rightrans.com" method="POST" enctype="multipart/form-data" style="flex:999 1 520px;min-width:0;padding:32px;display:flex;flex-direction:column;gap:20px">
+<div class="fwrap" style="margin-top:40px">
+<form class="card" action="https://formsubmit.co/info@rightrans.com" method="POST" enctype="multipart/form-data" style="padding:32px;display:flex;flex-direction:column;gap:20px">
 <input type="hidden" name="_subject" value="New quote request from rightrans.com">
 <input type="hidden" name="_next" value="https://rightrans.com/thanks.html">
 <input type="hidden" name="_template" value="table">
@@ -64,30 +64,30 @@
 <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
 <label class="f">Part number or description<textarea class="inp" name="part" rows="3" required placeholder="e.g. grid coupling 1070T, or the part number on the nameplate" style="resize:vertical"></textarea></label>
 <label class="f">Nameplate photo, part photo or drawing (optional, up to 5 MB)<input class="inp" type="file" name="attachment" accept="image/*,.pdf" style="background:#F7F5F0"></label>
-<div style="display:flex;flex-wrap:wrap;gap:20px">
-<label class="f" style="flex:1 1 140px">Quantity<input class="inp" type="text" name="quantity" required></label>
-<label class="f" style="flex:3 1 260px">Email<input class="inp" type="email" name="email" required autocomplete="email"></label>
+<div class="frow">
+<label class="f">Quantity<input class="inp" type="text" name="quantity" required></label>
+<label class="f">Email<input class="inp" type="email" name="email" required autocomplete="email"></label>
 </div>
 <label class="f">Phone (optional)<input class="inp" type="tel" name="phone" autocomplete="tel"></label>
 <details class="qx"><summary>More details (optional)</summary><div class="qxb">
 <p style="margin:0;font-size:15px;color:#5A6472">Not required, but each answer helps us quote more accurately.</p>
-<div style="display:flex;flex-wrap:wrap;gap:20px">
-<label class="f" style="flex:1 1 220px">Company<input class="inp" type="text" name="company" autocomplete="organization"></label>
-<label class="f" style="flex:1 1 220px">Ship-to location (state or ZIP)<input class="inp" type="text" name="ship_to"></label></div>
-<div style="display:flex;flex-wrap:wrap;gap:20px">
-<label class="f" style="flex:1 1 220px">Needed by<input class="inp" type="date" name="needed_by"></label>
-<label class="f" style="flex:1 1 220px">Alternatives<select class="inp" name="alternatives"><option value="" selected>—</option><option>OEM part only</option><option>Equivalent alternative is fine</option><option>Not sure</option></select></label></div>
+<div class="frow">
+<label class="f">Company<input class="inp" type="text" name="company" autocomplete="organization"></label>
+<label class="f">Ship-to location (state or ZIP)<input class="inp" type="text" name="ship_to"></label></div>
+<div class="frow">
+<label class="f">Needed by<input class="inp" type="date" name="needed_by"></label>
+<label class="f">Alternatives<select class="inp" name="alternatives"><option value="" selected>—</option><option>OEM part only</option><option>Equivalent alternative is fine</option><option>Not sure</option></select></label></div>
 <div class="qxa"><div class="qxt">For couplings and drive shafts</div>
-<div style="display:flex;flex-wrap:wrap;gap:16px 20px">
-<label class="f" style="flex:1 1 180px">Power or torque<input class="inp" type="text" name="power_or_torque" placeholder="hp / kW / N·m"></label>
-<label class="f" style="flex:1 1 140px">Speed (rpm)<input class="inp" type="text" name="speed_rpm"></label>
-<label class="f" style="flex:1 1 200px">Shaft diameters, both ends<input class="inp" type="text" name="shaft_diameters" placeholder="mm / in"></label>
-<label class="f" style="flex:1 1 220px">Connected equipment<input class="inp" type="text" name="connected_equipment" placeholder="e.g. motor to gearbox"></label>
+<div class="frow">
+<label class="f">Power or torque<input class="inp" type="text" name="power_or_torque" placeholder="hp / kW / N·m"></label>
+<label class="f">Speed (rpm)<input class="inp" type="text" name="speed_rpm"></label>
+<label class="f">Shaft diameters, both ends<input class="inp" type="text" name="shaft_diameters" placeholder="mm / in"></label>
+<label class="f">Connected equipment<input class="inp" type="text" name="connected_equipment" placeholder="e.g. motor to gearbox"></label>
 </div></div></div></details>
 <button class="btn" type="submit" style="align-self:flex-start;padding:14px 28px">Submit request</button>
 <p style="margin:0;font-size:13px;color:#5A6472">We use your details only to answer this request. See our <a href="privacy.html">Privacy Policy</a>.</p>
 </form>
-<aside style="flex:1 1 300px;min-width:0;display:flex;flex-direction:column;gap:20px;padding-top:8px">
+<aside class="fside">
 <h2 style="margin:0;font-size:22px;color:#14233C">What happens next</h2>
 <div class="lt" style="display:flex;gap:14px;width:100%"><span class="step-n">1</span><div><div style="font-weight:600;font-size:16px;color:#14233C">We confirm receipt</div><div style="margin-top:4px;font-size:15px;line-height:1.55;color:#4A5462">Usually within 1 business day (U.S. Eastern Time), by email.</div></div></div><div class="lt" style="display:flex;gap:14px;width:100%"><span class="step-n">2</span><div><div style="font-weight:600;font-size:16px;color:#14233C">Written quote</div><div style="margin-top:4px;font-size:15px;line-height:1.55;color:#4A5462">Price, lead time and delivery terms, usually within 3 business days. If it will take longer, we tell you in advance.</div></div></div><div class="lt" style="display:flex;gap:14px;width:100%"><span class="step-n">3</span><div><div style="font-weight:600;font-size:16px;color:#14233C">No dead ends</div><div style="margin-top:4px;font-size:15px;line-height:1.55;color:#4A5462">If we can't supply the part or find an alternative, we tell you so, promptly.</div></div></div>
 <p style="margin:8px 0 0;font-size:15px;color:#4A5462">Prefer email? Send the same details to <a href="mailto:info@rightrans.com">info@rightrans.com</a></p>
