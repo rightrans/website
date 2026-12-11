@@ -162,6 +162,9 @@ main div[style*="flex-wrap:wrap"]:not(form div){justify-content:center}
 .qprep-i p{margin:8px 0 0;font-size:16px;line-height:1.55;color:#3E4855}
 @media (max-width:1023px){.qprep{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:640px){.qprep{grid-template-columns:minmax(0,1fr);gap:20px}}
+.ohome.ohome4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:1023px){.ohome.ohome4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.ohome.ohome4{grid-template-columns:minmax(0,1fr)}}
 /* manufacturers: what we look for, three columns with a top rule (same as the process steps) */
 .mfset{margin-top:28px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
 .mfi{border-top:2px solid #14233C;padding-top:18px}
