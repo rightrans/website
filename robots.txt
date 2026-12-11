@@ -1,3 +1,4 @@
 User-agent: *
+Disallow: /docs/
 Allow: /
 Sitemap: https://rightrans.com/sitemap.xml
