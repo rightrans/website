@@ -155,6 +155,13 @@ main .card:has(ul) .btn,main .card:has(ul) .btn-o,main .pcard:has(ul) .btn,main 
 main .btn,main .btn-o,main .btn-ow{align-self:center!important}
 main div[style*="flex-wrap:wrap"]:not(form div){justify-content:center}
 }
+/* order page: what to send for a faster quote, four labeled items in one row */
+.qprep{margin-top:28px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px 32px}
+.qprep-i{border-top:2px solid #14233C;padding-top:16px}
+.qprep-l{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#A2461F}
+.qprep-i p{margin:8px 0 0;font-size:16px;line-height:1.55;color:#3E4855}
+@media (max-width:1023px){.qprep{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.qprep{grid-template-columns:minmax(0,1fr);gap:20px}}
 /* quote form: optional details */
 .qx{border:1px solid #E4E0D8;border-radius:10px;background:#FBFAF7}
 .qx summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;padding:14px 18px;font-weight:600;color:#14233C}
