@@ -265,10 +265,17 @@ input[type=file]::file-selector-button:hover{background:#EEF1F5}
 @media (max-width:640px){.hero{background:linear-gradient(180deg,rgba(14,24,41,.78) 0%,rgba(14,24,41,.72) 100%),url(img/hero-lathe.jpg) center 45%/cover no-repeat #14233C}}
 .pctog{display:none}
 @media (max-width:640px){
-.pctog{display:inline-flex;align-items:center;gap:6px;margin-top:10px;background:none;border:1.5px solid #14233C;color:#14233C;border-radius:6px;padding:7px 14px;font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.pctog{display:inline-flex;align-items:center;gap:6px;margin-top:10px;min-height:40px;background:none;border:1.5px solid #14233C;color:#14233C;border-radius:6px;padding:7px 14px;font:inherit;font-size:14px;font-weight:600;cursor:pointer}
 .pctog::after{content:"+";font-size:16px;line-height:1}
 .pctog[aria-expanded=true]::after{content:"−"}
 .pcard.pc-col{padding:16px!important;gap:12px!important}
 .pcard.pc-col .pimg{height:130px!important}
 .pcard.pc-col .ptxt>*:not(h3):not(.pctog){display:none!important}
 }
+img[width][height]{height:auto;width:auto}
+@media (max-width:640px){
+.ftr .col{gap:0}
+.ftr .col a{display:block;padding:8px 12px;min-height:40px;box-sizing:border-box}
+.clinks a,.pmore,main a[href$="products.html"][style*="font-weight:600"],main section a[style*="text-decoration:none"][style*="font-weight:600"]{display:inline-block;padding-top:10px;padding-bottom:10px}
+}
+@media (max-width:640px){.crumb a{display:inline-block;padding:10px 0}}
