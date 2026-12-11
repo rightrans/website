@@ -31,13 +31,24 @@
     function step(ts){ if(t0===null) t0=ts; var k=Math.min(1,(ts-t0)/1200); window.scrollTo(0,s+d*ease(k)); if(k<1) raf=requestAnimationFrame(step); } raf=requestAnimationFrame(step); }
   ['wheel','touchstart','keydown'].forEach(function(ev){ window.addEventListener(ev,function(){ cancelAnimationFrame(raf); },{passive:true}); });
   function absTop(n){ var t=0; while(n){ t+=n.offsetTop; n=n.offsetParent; } return t; }
+  /* where a jump lands: sections marked data-center sit in the middle of the screen below the header; taller ones start just under it */
+  function spot(el){ var top=absTop(el)-hh(); if(!el.hasAttribute('data-center')) return top-16;
+    var room=window.innerHeight-hh(), h=el.offsetHeight, w=el.firstElementChild;
+    if(h<=room) return top-Math.round((room-h)/2);
+    if(w){ var cs=getComputedStyle(w), pt=parseFloat(cs.paddingTop)||0, ch=w.offsetHeight-pt-(parseFloat(cs.paddingBottom)||0);
+      return absTop(w)+pt-hh()-(ch<=room-32?Math.round((room-ch)/2):24); }
+    return top; }
+  var hc=location.hash&&/^#[\w-]+$/.test(location.hash)&&document.getElementById(location.hash.slice(1));
+  if(hc&&hc.hasAttribute('data-center')){ var land=function(){ window.scrollTo(0,Math.max(0,spot(hc))); };
+    land(); requestAnimationFrame(land); window.addEventListener('load',land); if(document.fonts&&document.fonts.ready) document.fonts.ready.then(land); }
+  window.addEventListener('hashchange',function(){ var t=location.hash&&/^#[\w-]+$/.test(location.hash)&&document.getElementById(location.hash.slice(1)); if(t&&t.hasAttribute('data-center')) window.scrollTo(0,Math.max(0,spot(t))); });
   document.addEventListener('click',function(e){
     if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey) return;
     var a=e.target.closest('a[href*="#"]'); if(!a) return;
     var u=new URL(a.getAttribute('href'),location.href);
     if(u.pathname!==location.pathname||!u.hash) return;
     var el=document.getElementById(decodeURIComponent(u.hash.slice(1))); if(!el) return;
-    e.preventDefault(); setMenu(false); scrollToY(absTop(el)-hh()-16);
+    e.preventDefault(); setMenu(false); scrollToY(spot(el));
     try{ history.pushState(null,'',u.hash); }catch(_){}
   });
   /* language switch keeps the reader's place */
