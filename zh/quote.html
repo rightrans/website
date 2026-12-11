@@ -63,6 +63,7 @@
 <input type="hidden" name="language" value="中文">
 <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
 <label class="f">零件号或产品描述<textarea class="inp" name="part" rows="3" required placeholder="例如：蛇形弹簧联轴器 1070T，或铭牌上的零件号" style="resize:vertical"></textarea></label>
+<label class="f">铭牌照片、零件照片或图纸（选填，最大 5 MB）<input class="inp" type="file" name="attachment" accept="image/*,.pdf" style="background:#F7F5F0"></label>
 <div style="display:flex;flex-wrap:wrap;gap:20px">
 <label class="f" style="flex:1 1 140px">数量<input class="inp" type="text" name="quantity" required></label>
 <label class="f" style="flex:3 1 260px">邮箱<input class="inp" type="email" name="email" required autocomplete="email"></label>
@@ -83,7 +84,6 @@
 <label class="f" style="flex:1 1 200px">两端轴径<input class="inp" type="text" name="shaft_diameters" placeholder="mm / in"></label>
 <label class="f" style="flex:1 1 220px">连接的设备<input class="inp" type="text" name="connected_equipment" placeholder="例如：电机带减速机"></label>
 </div></div></div></details>
-<label class="f" style="font-weight:400;color:#3E4855">图纸、铭牌照片或零件照片（选填，最大 5 MB）<input class="inp" type="file" name="attachment" accept="image/*,.pdf" style="background:#F7F5F0"></label>
 <button class="btn" type="submit" style="align-self:flex-start;padding:14px 28px">提交询价</button>
 <p style="margin:0;font-size:13px;color:#5A6472">您的信息只用于回复本次询价。详见 <a href="privacy.html">隐私政策</a>.</p>
 </form>
