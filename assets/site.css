@@ -262,3 +262,13 @@ footer a.fmf{color:#F0A27F !important;font-weight:600}
 input[type=file]{font-size:15px;color:#3E4855;cursor:pointer}
 input[type=file]::file-selector-button{font:inherit;font-weight:600;color:#14233C;background:#fff;border:1.5px solid #14233C;border-radius:6px;padding:8px 16px;margin-right:12px;cursor:pointer;transition:background .15s}
 input[type=file]::file-selector-button:hover{background:#EEF1F5}
+@media (max-width:640px){.hero{background:linear-gradient(180deg,rgba(14,24,41,.78) 0%,rgba(14,24,41,.72) 100%),url(img/hero-lathe.jpg) center 45%/cover no-repeat #14233C}}
+.pctog{display:none}
+@media (max-width:640px){
+.pctog{display:inline-flex;align-items:center;gap:6px;margin-top:10px;background:none;border:1.5px solid #14233C;color:#14233C;border-radius:6px;padding:7px 14px;font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.pctog::after{content:"+";font-size:16px;line-height:1}
+.pctog[aria-expanded=true]::after{content:"−"}
+.pcard.pc-col{padding:16px!important;gap:12px!important}
+.pcard.pc-col .pimg{height:130px!important}
+.pcard.pc-col .ptxt>*:not(h3):not(.pctog){display:none!important}
+}

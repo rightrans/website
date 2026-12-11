@@ -67,3 +67,17 @@
   var t=document.querySelector('textarea[name="part"]'); if(!t||t.value) return;
   try{ var v=new URLSearchParams(location.search).get('part'); if(v) t.value=v.slice(0,200); }catch(_){}
 })();
+
+/* products page on phones: cards collapsed to photo + name, tap to expand */
+(function(){
+  if(!document.querySelector('aside.toc')||!window.matchMedia('(max-width:640px)').matches) return;
+  var zh=(document.documentElement.lang||'').indexOf('zh')===0, open=zh?'查看详情':'Show details', shut=zh?'收起':'Hide details';
+  [].forEach.call(document.querySelectorAll('article.pcard'),function(c){
+    var h=c.querySelector('.ptxt h3'); if(!h) return;
+    var b=document.createElement('button'); b.type='button'; b.className='pctog'; b.setAttribute('aria-expanded','false'); b.textContent=open;
+    h.insertAdjacentElement('afterend',b); c.classList.add('pc-col');
+    b.addEventListener('click',function(){ var o=c.classList.toggle('pc-col'); b.setAttribute('aria-expanded',o?'false':'true'); b.textContent=o?open:shut; });
+  });
+  var t=location.hash&&document.getElementById(location.hash.slice(1));
+  if(t&&t.classList.contains('pcard')){ t.classList.remove('pc-col'); var bb=t.querySelector('.pctog'); if(bb){bb.setAttribute('aria-expanded','true');bb.textContent=shut;} }
+})();
