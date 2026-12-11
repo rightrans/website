@@ -304,3 +304,7 @@ img[width][height]{height:auto;width:auto}
 @media (min-width:641px){#order .ohrow h2{text-align:left;flex:0 1 auto}}
 @media (min-width:641px){#about .abr{padding-top:30px}}
 @media (max-width:640px){#about .abr>a{align-self:center!important;margin-top:0!important}}
+/* quote buttons: centered on the products list, bottom-right on product pages (centered on phones) */
+main .qc{justify-content:center!important}
+main .qr{justify-content:flex-end!important}
+@media (max-width:640px){main .qr{justify-content:center!important}}
