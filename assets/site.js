@@ -92,3 +92,14 @@
   var t=location.hash&&document.getElementById(location.hash.slice(1));
   if(t&&t.classList.contains('pcard')){ t.classList.remove('pc-col'); var bb=t.querySelector('.pctog'); if(bb){bb.setAttribute('aria-expanded','true');bb.textContent=shut;} }
 })();
+
+/* Visitor statistics (Cloudflare Web Analytics, cookie-free).
+   Off while CF_TOKEN is empty: paste the site token from the Cloudflare dashboard between the quotes to turn it on. */
+(function(){
+  var CF_TOKEN='';
+  if(!CF_TOKEN) return;
+  var s=document.createElement('script'); s.defer=true;
+  s.src='https://static.cloudflareinsights.com/beacon.min.js';
+  s.setAttribute('data-cf-beacon',JSON.stringify({token:CF_TOKEN}));
+  document.head.appendChild(s);
+})();
