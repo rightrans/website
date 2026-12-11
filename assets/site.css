@@ -279,3 +279,5 @@ img[width][height]{height:auto;width:auto}
 .clinks a,.pmore,main a[href$="products.html"][style*="font-weight:600"],main section a[style*="text-decoration:none"][style*="font-weight:600"]{display:inline-block;padding-top:10px;padding-bottom:10px}
 }
 @media (max-width:640px){.crumb a{display:inline-block;padding:10px 0}}
+@media (max-width:640px){#order .ohrow{flex-direction:column!important;align-items:center!important;text-align:center}}
+@media (min-width:641px){#order .ohrow h2{text-align:left;flex:0 1 auto}}
