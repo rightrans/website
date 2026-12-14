@@ -325,3 +325,4 @@ main .qlink:hover,main .qlink:focus-visible{text-decoration:underline}
 main .card.svc{display:flex;flex-direction:column}
 main .card.svc>a{margin-top:auto;align-self:flex-end}
 @media (max-width:640px){main .card.svc>a{align-self:center}}
+@media (min-width:641px){main .hgrid .clinks{justify-content:flex-end}}
