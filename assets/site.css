@@ -318,3 +318,6 @@ main .qr{justify-content:flex-end!important}
 .pcat-h>.pmore{grid-column:2;grid-row:2;align-self:end;justify-self:end;padding-bottom:4px}
 }
 .pcard.pc-col .ptxt>div.ph.ph{display:flex!important}
+/* product card quote: text link instead of a button (one primary button stays in the nav and the closing band) */
+main .qlink{font-weight:600;font-size:15px;color:#A2461F;text-decoration:none}
+main .qlink:hover,main .qlink:focus-visible{text-decoration:underline}
