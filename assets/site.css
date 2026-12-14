@@ -323,5 +323,5 @@ main .qlink{font-weight:600;font-size:15px;color:#A2461F;text-decoration:none}
 main .qlink:hover,main .qlink:focus-visible{text-decoration:underline}
 /* home service cards: Learn More sits at the bottom of every card so the four links line up */
 main .card.svc{display:flex;flex-direction:column}
-main .card.svc>a{margin-top:auto;align-self:flex-start}
+main .card.svc>a{margin-top:auto;align-self:flex-end}
 @media (max-width:640px){main .card.svc>a{align-self:center}}
