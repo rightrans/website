@@ -20,7 +20,6 @@ rightrans.com 的网站源文件。纯静态 HTML，托管在 GitHub Pages。
 - 顶部导航栏滚动时固定在页面顶部
 - 搜索引擎：`sitemap.xml`、`robots.txt`；每页有标题、描述和中英文对应关系
 - `CNAME`：自定义域名 rightrans.com
-- `design/`：第一版的设计稿源文件，网站不使用
 
 ## 询价表单
 
@@ -29,9 +28,6 @@ rightrans.com 的网站源文件。纯静态 HTML，托管在 GitHub Pages。
 
 Zoho 里要加一条过滤规则：发件人包含 formsubmit.co 的邮件直接进收件箱（第一版给 Formspree 加过同样的规则）。
 
-## 待办
+## 注意
 
-- 正通授权书签好后：加品牌名和"授权经销商"字样
-- 换高清产品图（现在的图来自正通 2023 英文画册）
-- 有了正通的英文样本后，在产品页挂规格资料 PDF
 - 修改域名 DNS 时只动网站的 A / CNAME 记录，**不要动 MX、SPF、DKIM、DMARC 等邮件记录**
